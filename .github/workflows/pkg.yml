@@ -1,3 +1,4 @@
+
 name: pkg
 on: [push, workflow_dispatch]
 jobs:
@@ -9,6 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o '*.zip'
+      - name: Corregir
+        run: |
+          sed -i 's/-std=c++17/-std=gnu++17/' LAST_SURVIVOR/ps4/Makefile
+          sed -i 's/std::cos(ang)\*1300/float(std::cos(ang)*1300)/; s/std::sin(ang)\*1300/float(std::sin(ang)*1300)/' LAST_SURVIVOR/src/game.h
       - run: sudo apt-get update && sudo apt-get install -y clang lld
       - name: OpenOrbis
         run: |
