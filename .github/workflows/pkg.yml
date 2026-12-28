@@ -25,5 +25,5 @@ jobs:
       - run: make -C LAST_SURVIVOR/ps4
       - uses: actions/upload-artifact@v4
         with:
-          name: LastSurvivor-PS4
-          path: LAST_SURVIVOR/ps4/*.pkg
+          name: SpeedCars
+          path: SpeedCars/ps4/*.pkg
